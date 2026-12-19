@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // مسار البيانات الوحيد المسموح (BAYAN)
+    function schoolOk(s) { return s == 'BAYAN'; }
+    match /schools/{school}/exams/{exam} {
+      allow read: if request.auth != null && schoolOk(school);
+      allow create: if request.auth != null && schoolOk(school) && request.resource.data.owner == request.auth.uid;
+      allow update, delete: if request.auth != null && schoolOk(school) && resource.data.owner == request.auth.uid;
+    }
+    match /schools/{school}/exams/{exam}/classes/{cls} {
+      allow read: if request.auth != null && schoolOk(school);
+      allow create: if request.auth != null && schoolOk(school) && request.resource.data.owner == request.auth.uid;
+      allow update, delete: if request.auth != null && schoolOk(school) && resource.data.owner == request.auth.uid
+                            && request.resource.data.owner == request.auth.uid;
+    }
+  }
+}

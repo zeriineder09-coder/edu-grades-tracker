@@ -1,0 +1,8 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": ["firebase.json", "firestore.rules", "README.txt", "**/.*"],
+    "headers": [ { "source": "**", "headers": [ { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" } ] } ]
+  },
+  "firestore": { "rules": "firestore.rules" }
+}
