@@ -1,5 +1,9 @@
 {
  "active": true,
+ "fb": {
+  "apiKey": "AIzaSyBITZj7Z41nB77Su-Gwwqszo71sXL8lDe0",
+  "projectId": "examanalayzer-app"
+ },
  "msg": "",
  "mode": "all",
  "allow": [],
