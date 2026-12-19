@@ -23453,7 +23453,7 @@ function paint(){
 new MutationObserver(()=>{try{paint()}catch(e){}}).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
-<script id="x3fbcfg">window.X3_FIREBASE={apiKey:"AIzaSyBITZj7Z41nB77Su-Gwwqszo71sXL8lDe0",projectId:"examanalyzer-app"};</script>
+<script id="x3fbcfg">window.X3_FIREBASE={apiKey:"AIzaSyBITZj7Z41nB77Su-Gwwqszo71sXL8lDe0",projectId:"examanalayzer-app"};</script>
 <script id="x3fb">
 /* ===== السحابة (Firebase): عدة أساتذة، كل أستاذ يملك صفًّا أو أكثر، والباقي يصله مباشرة ===== */
 (function(){
@@ -23467,14 +23467,14 @@ function cfg(){const w=window.X3_FIREBASE||{},s=Object.assign({},((J("x3_ctl",{}
  const k=(w.apiKey&&!/^PASTE/.test(w.apiKey))?w.apiKey:s.apiKey,p=(w.projectId&&!/^PASTE/.test(w.projectId))?w.projectId:s.projectId;
  if(!k||!p)return null;
  return{apiKey:k,projectId:p,auth:(w.authBase||s.authBase||"https://identitytoolkit.googleapis.com").replace(/\/+$/,""),tok:(w.tokenBase||s.tokenBase||"https://securetoken.googleapis.com").replace(/\/+$/,""),fs:(w.fsBase||s.fsBase||"https://firestore.googleapis.com").replace(/\/+$/,"")}}
-const ses=()=>J("x3fb_ses",null),setSes=s=>LS("x3fb_ses",s?JSON.stringify(s):null);
+const ses=()=>{const s=J("x3fb_ses",null),c=cfg();return s&&c&&s.pid===c.projectId?s:null},setSes=s=>LS("x3fb_ses",s?JSON.stringify(s):null);
 const school=()=>(LG("x3fb_school")||LG("x3_school")||"").replace(/[^A-Za-z0-9_\-]/g,"").slice(0,32);
 const ERR={EMAIL_EXISTS:"هذا البريد مسجّل — اضغط «دخول»",INVALID_LOGIN_CREDENTIALS:"البريد أو كلمة المرور غير صحيحة",INVALID_PASSWORD:"كلمة المرور غير صحيحة",EMAIL_NOT_FOUND:"البريد غير مسجّل",WEAK_PASSWORD:"كلمة المرور قصيرة (6 خانات على الأقل)",INVALID_EMAIL:"البريد الإلكتروني غير صالح",TOO_MANY_ATTEMPTS_TRY_LATER:"محاولات كثيرة — انتظر قليلًا",OPERATION_NOT_ALLOWED:"تسجيل البريد/كلمة المرور غير مفعّل في Firebase Authentication"};
 const trErr=m=>{m=String(m||"");for(const k in ERR)if(m.indexOf(k)>=0)return ERR[k];return m};
 async function http(url,o){let r;try{r=await fetch(url,Object.assign({cache:"no-store"},o))}catch(e){throw new Error("لا يوجد اتصال بالإنترنت")}return r}
 async function authCall(c,ep,body){const r=await http(c.auth+"/v1/accounts:"+ep+"?key="+encodeURIComponent(c.apiKey),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.assign({returnSecureToken:true},body))});
  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(trErr((j.error&&j.error.message)||("خطأ "+r.status)));
- setSes({idToken:j.idToken,refresh:j.refreshToken,uid:j.localId,email:j.email||body.email,exp:Date.now()+((+j.expiresIn||3600)*1000)});return j}
+ setSes({pid:c.projectId,idToken:j.idToken,refresh:j.refreshToken,uid:j.localId,email:j.email||body.email,exp:Date.now()+((+j.expiresIn||3600)*1000)});return j}
 const signIn=(e,p)=>authCall(cfg(),"signInWithPassword",{email:e,password:p});
 const signUp=(e,p)=>authCall(cfg(),"signUp",{email:e,password:p});
 async function token(){const c=cfg();let s=ses();if(!c||!s)throw new Error("سجّل الدخول أولًا");
