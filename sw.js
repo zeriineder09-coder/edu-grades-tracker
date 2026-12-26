@@ -2,7 +2,7 @@
    - كل فتح للتطبيق يُخدم من ذاكرة الجهاز بلا تنزيل، فيعمل حتى لو بلغت استضافة Firebase حدّها اليومي أو انقطع الاتصال.
    - عند صدور إصدار جديد يمسح التطبيق الذاكرة، فتنزّل صفحة الفتح الخفيفة النسخة الجديدة مرة واحدة:
      من نسخة GitHub أولًا (mirror.json)، وإن تعذّر فمن Firebase (app.html). */
-const C="app-v171.1225-1200",A="bayan-app";
+const C="app-v172.1226-0400",A="bayan-app";
 self.addEventListener("install",e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(["./index.html","./manifest.webmanifest","./icon-192.png"]).catch(()=>{})))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!==A).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 const appResp=()=>caches.open(A).then(c=>c.match("app"));
